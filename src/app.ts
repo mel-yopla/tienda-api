@@ -1,14 +1,22 @@
+import cors from "cors";
 import express from "express";
 import { productRouter } from "./products/product.routes.ts";
 import { errorHandler, notFoundHandler } from "./errors/errorHandler.ts";
 
 const app = express();
 
-app.use("/products", productRouter);
+const origin = (process.env.CORS_ORIGINS ?? "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
-// manejadores de errores
-app.use(notFoundHandler);
-app.use(errorHandler);
+app.use(
+  cors({
+    origin,
+  }),
+);
+
+app.use("/products", productRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
