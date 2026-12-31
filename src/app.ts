@@ -11,6 +11,9 @@ app.use("/products", productRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
+app.use(notFountHandler);
+app.use(errorHandler);
+
 app.listen(3000, (error) => {
   if (error) throw error;
   console.log("API EN http://localhost:3000");
